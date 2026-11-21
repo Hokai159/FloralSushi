@@ -62,7 +62,7 @@ export function renderGrade(g) {
       <div class="qty">
         <button onclick="changePick('${n2}',-1)" ${q?"":"disabled"} aria-label="Retirer">−</button>
         <span class="n">${q}</span>
-        <button onclick="changePick('${n2}',1,this)" ${canAdd(n)?"":"disabled"} aria-label="Ajouter">+</button>
+        <button onclick="changePick('${n2}',1,this)" ${canAdd(n, c)?"":"disabled"} aria-label="Ajouter">+</button>
       </div></div>`;
   }).join("")}
   </div>${MENU[g].some(([n]) => matchesProtein(n, state.protein)) ? "" : `<div class="notice">Aucun sushi ${g.toLowerCase()} avec ce filtre.</div>`}`;

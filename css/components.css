@@ -88,7 +88,7 @@
 .size-label{font-weight:700}
 .size-label em{font-style:normal;color:var(--gold);margin-left:4px}
 .size-row .qty{margin-top:0}
-.tip{background:var(--glass);backdrop-filter:blur(10px);border-radius:var(--radius);padding:20px 22px;margin-bottom:20px}
+.tip{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:var(--radius);padding:20px 22px;margin-bottom:20px}
 .tip-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
 .tip-head small{display:block;color:var(--mute)}
 .tip-msg{margin-top:14px;background:var(--rose);color:var(--bordeaux);padding:12px 14px;border-radius:14px;font-weight:600}

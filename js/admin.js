@@ -8,6 +8,7 @@ const REFRESH_MS = 15000;
 let token = sessionStorage.getItem("fs_admin_token");
 let filtre = "Nouvelle";
 let rows = [];
+let dernierAffichage = "";
 let timer = null;
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -154,7 +155,11 @@ async function charger() {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?select=*&order=created_at.desc&limit=300`, { headers: headers() });
   if (res.status === 401 || res.status === 403) { deconnexion(); return; }
   if (!res.ok) return;
-  rows = await res.json();
+  const nouvelles = await res.json();
+  const signature = JSON.stringify(nouvelles);
+  if (signature === dernierAffichage && rows.length) return;   // rien de nouveau : pas de réaffichage
+  rows = nouvelles;
+  dernierAffichage = signature;
   afficher();
 }
 

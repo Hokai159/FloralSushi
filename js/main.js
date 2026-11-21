@@ -1,7 +1,7 @@
 // Point d'entrée : relie les vues, les contrôleurs et les événements du navigateur.
 import { render } from "./controllers/router.js";
 import { state } from "./state/state.js";
-import { buildPetals } from "./utils/dom.js";
+import { buildPetals, initScrollProgress } from "./utils/dom.js";
 import { closeItem, openItem, setVariante } from "./views/components/modal.js";
 import { toast } from "./views/components/toast.js";
 import {
@@ -26,5 +26,6 @@ Object.assign(window, {
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeItem(); });
 window.addEventListener("hashchange", render);
 buildPetals();
+initScrollProgress();
 render();
 if (state.session) { refreshProfile().then(render); loadOrders(); }

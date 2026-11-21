@@ -9,9 +9,7 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);line-height:1.5;overflow-x:hidden;
-  background:linear-gradient(-45deg,#fbe6ef,#f7f7f9,#f1d4e0,#fdf3e4,#f5e9f0);
-  background-size:400% 400%;background-attachment:fixed;
-  animation:bgShift 24s ease infinite;
+  background:transparent;
 }
 @keyframes bgShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -82,3 +80,6 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10
   header{grid-template-columns:1fr auto}
   .hdr-center{display:none}
 }
+
+/* Performance : on ne dessine que les cartes visibles */
+.item,.box,.panel,.promise{content-visibility:auto;contain-intrinsic-size:auto 320px}

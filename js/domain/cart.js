@@ -56,8 +56,8 @@ export function cartCount() {
 
 /* ===== ACTIONS ===== */
 
-export function canAdd(name) {
-  const b = BOXES[state.cart.box], c = counts();
+export function canAdd(name, c = counts()) {
+  const b = BOXES[state.cart.box];
   const g = gradeOf[name];
   return c.total < b.pieces && c[g] < b.quota[g];
 }

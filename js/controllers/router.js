@@ -13,6 +13,8 @@ import { pagePanier } from "../views/pages/panier.js";
 import { pageProfil } from "../views/pages/profil.js";
 
 export let lastRoute = null;
+let lastHtml = null;
+let lastPage = null;
 
 export function render() {
   const h = location.hash.replace("#","") || "accueil";
@@ -26,7 +28,13 @@ export function render() {
   else if (page === "carte") html = pageCarte(arg);
   else if (["mentions","faq","contact"].includes(page)) html = pageInfos(page);
   else html = (views[page] || pageAccueil)();
-  document.getElementById("view").innerHTML = html;
+  if (html !== lastHtml) {
+    const vue = document.getElementById("view");
+    vue.innerHTML = html;
+    lastHtml = html;
+    if (page !== lastPage) { vue.classList.remove("page-in"); void vue.offsetWidth; vue.classList.add("page-in"); }
+  }
+  lastPage = page;
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === page));
   const n = cartCount();
   let dot = document.querySelector('[data-nav="panier"] .dot');

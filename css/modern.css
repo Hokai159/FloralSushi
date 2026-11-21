@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Modernisation : même palette (bordeaux, rose, or) et même police.
+   Effets légers (transform et opacité uniquement), mouvement réduit respecté.
+   ========================================================================== */
+
+/* ---------- Barre de progression de lecture (en haut de page) ---------- */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--rose) 55%,var(--bordeaux));z-index:60;pointer-events:none}
+
+/* ---------- Transition entre les pages ---------- */
+#view.page-in{animation:pageIn .6s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ---------- Titres : dégradé bordeaux vers or ---------- */
+.hero h1{background:linear-gradient(100deg,var(--bordeaux) 0%,var(--bordeaux-2) 55%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .gold-word{color:var(--gold)}
+.section-title{background:linear-gradient(90deg,var(--bordeaux),var(--bordeaux-2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Repère coloré devant les petits titres */
+.eyebrow::before{content:"";display:inline-block;width:26px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--rose));vertical-align:middle;margin-right:10px}
+
+/* ---------- Halos de couleur derrière l'accueil ---------- */
+.hero::after{content:"";position:absolute;left:-10%;bottom:-30%;width:min(45vw,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(201,154,59,.28),transparent 65%);z-index:-1;animation:float 11s ease-in-out infinite reverse}
+
+/* ---------- Boutons : dégradé, reflet et effet d'appui ---------- */
+.btn{background:linear-gradient(135deg,var(--bordeaux) 0%,var(--bordeaux-2) 100%);box-shadow:0 12px 28px -12px rgba(95,2,31,.6);overflow:hidden}
+.btn:hover{box-shadow:0 18px 36px -12px rgba(95,2,31,.7)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .8s var(--ease);pointer-events:none}
+.btn:hover::after{left:120%}
+.btn.gold{background:linear-gradient(135deg,#d7aa55,var(--gold) 60%,#b78a33)}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{background:linear-gradient(135deg,var(--bordeaux),var(--bordeaux-2));border-color:var(--bordeaux-2)}
+
+/* ---------- Cartes : bordure dégradée au survol et reflet ---------- */
+.item,.box,.panel,.grade{position:relative;overflow:hidden}
+.item::before,.box::before,.panel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(135deg,var(--gold),var(--rose) 50%,var(--bordeaux));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+.item:hover::before,.box:hover::before{opacity:1}
+.item::after,.box::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .9s var(--ease);pointer-events:none;z-index:2}
+.item:hover::after,.box:hover::after{left:130%}
+
+/* Panneaux : légère lueur dorée dans le coin */
+.panel{background-image:radial-gradient(circle at 100% 0%,rgba(201,154,59,.14),transparent 42%)}
+
+/* Badges de type : petites pastilles colorées */
+.item .type{display:inline-block;background:linear-gradient(90deg,var(--rose),#fff);color:var(--bordeaux);border-radius:999px;padding:3px 10px;font-size:.68rem;letter-spacing:.09em}
+.tag-pre{background:linear-gradient(90deg,var(--rose),#fff);box-shadow:inset 0 0 0 1px rgba(95,2,31,.08)}
+
+/* Photos de produits : légère ombre portée */
+.product-photo{filter:drop-shadow(0 10px 14px rgba(95,2,31,.18));transition:transform .6s var(--ease)}
+.item:hover .product-photo{transform:scale(1.05) translateY(-2px)}
+
+/* ---------- En-tête : pastille active en dégradé ---------- */
+.hdr-link.active,.hdr-center.active,.menu-list a.active{background:linear-gradient(135deg,var(--bordeaux),var(--bordeaux-2));color:#fff;box-shadow:0 8px 18px -10px rgba(95,2,31,.7)}
+.logo img{filter:drop-shadow(0 4px 10px rgba(201,154,59,.35))}
+
+/* ---------- Onglets et filtres ---------- */
+.tabs button.on,.tabs a.on{background:linear-gradient(135deg,var(--bordeaux),var(--bordeaux-2));box-shadow:0 10px 22px -12px rgba(95,2,31,.7)}
+.tabs button:not(.on):hover,.tabs a:not(.on):hover{background:linear-gradient(135deg,var(--rose-2),var(--rose))}
+
+/* ---------- Bandeau : léger dégradé ---------- */
+.band{background:linear-gradient(90deg,var(--ink),#4a0a1b 50%,var(--ink))}
+
+/* ---------- Pied de page : dégradé profond ---------- */
+footer{background:linear-gradient(160deg,var(--bordeaux) 0%,#3f0716 70%,#2a0410 100%)}
+footer .big{background:linear-gradient(90deg,#fff,var(--rose) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Accessibilité : foyer visible au clavier ---------- */
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* ---------- Mouvement réduit : on coupe les effets décoratifs ---------- */
+@media (prefers-reduced-motion: reduce){
+  #view.page-in,.hero::after{animation:none!important}
+  .btn::after,.item::after,.box::after{display:none}
+  .item::before,.box::before,.panel::before{transition:none}
+}

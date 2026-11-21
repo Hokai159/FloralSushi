@@ -51,6 +51,6 @@ export const IMAGES = {
 // Photo d'un produit, à placer sous son nom (vide si pas de photo)
 export function photo(name) {
   return IMAGES[name]
-    ? `<img class="product-photo" src="${IMAGES[name]}" alt="${name}" loading="lazy">`
+    ? `<img class="product-photo" src="${IMAGES[name]}" alt="${name}" loading="lazy" decoding="async">`
     : "";
 }
