@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Accueil redessiné : mêmes couleurs (bordeaux, rose, or), même fleur qui tourne,
+   mêmes pétales qui tombent et même fond en dégradé animé.
+   Effets légers : transformations et opacité seulement.
+   ========================================================================== */
+
+/* ---------- Héros ---------- */
+.hero2{position:relative;padding:clamp(40px,7vw,96px) 0 clamp(24px,4vw,48px);overflow:hidden}
+.hero2::before{content:"";position:absolute;right:-8%;top:-12%;width:min(56vw,640px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--rose),transparent 66%);z-index:-1;animation:float 10s ease-in-out infinite}
+.hero2::after{content:"";position:absolute;left:-10%;bottom:-20%;width:min(42vw,460px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(201,154,59,.30),transparent 66%);z-index:-1;animation:float 13s ease-in-out infinite reverse}
+.hero2-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:900px){.hero2-grid{grid-template-columns:1fr}.hero2-visual{order:-1;min-height:320px}}
+.chip{display:inline-block;background:#fff;color:var(--bordeaux);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.9rem;box-shadow:0 8px 24px -12px rgba(95,2,31,.35)}
+.kinetic{font-size:clamp(3.6rem,12vw,10rem);font-weight:800;text-transform:uppercase;line-height:.86;margin:22px 0 24px;color:var(--bordeaux)}
+.kinetic span{display:block;overflow:hidden}
+.kinetic .k1,.kinetic .k2,.kinetic .k3{animation:slideUp 1s var(--ease) both}
+.kinetic .k2{animation-delay:.12s}
+.kinetic .k3{color:var(--gold);animation-delay:.24s}
+@keyframes slideUp{from{transform:translateY(105%)}to{transform:none}}
+.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--mute);max-width:520px;margin:0 0 30px}
+.lead-sm{color:var(--mute);max-width:620px;margin:10px 0 0}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn.big{padding:19px 34px;font-size:1.08rem}
+.stats{display:flex;gap:clamp(18px,3vw,40px);margin-top:40px;flex-wrap:wrap}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;color:var(--bordeaux);line-height:1}
+.stats span{font-size:.88rem;color:var(--mute);max-width:150px}
+
+/* Visuel du héros : fleur qui tourne et photos qui flottent */
+.hero2-visual{position:relative;min-height:440px}
+.flower-spin{position:absolute;right:4%;top:4%;width:min(52%,300px);animation:spin 40s linear infinite;filter:drop-shadow(0 20px 30px rgba(95,2,31,.18))}
+.float{position:absolute;filter:drop-shadow(0 30px 40px rgba(95,2,31,.28));animation:bob 6s ease-in-out infinite}
+.f1{width:50%;right:6%;top:30%;transform:rotate(-8deg)}
+.f2{width:40%;left:2%;bottom:6%;animation-delay:-2s}
+.f3{width:36%;right:8%;bottom:0;animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+
+/* ---------- Bandeau défilant de produits ---------- */
+.marquee{overflow:hidden;padding:18px 0;margin:10px 0 0;transform:rotate(-1.5deg);background:linear-gradient(90deg,var(--bordeaux),var(--bordeaux-2));box-shadow:var(--shadow)}
+.marquee-track{display:flex;gap:18px;width:max-content;animation:marquee 38s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.pill{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:8px 22px 8px 8px;font-weight:700;white-space:nowrap}
+.pill img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
+.pill span{font-size:1rem}
+
+/* ---------- Sections ---------- */
+.section-tight{padding:clamp(40px,6vw,72px) 0}
+.section-title{font-size:clamp(2.4rem,6vw,4.8rem);margin-top:6px}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--rose));vertical-align:middle;margin-right:10px}
+
+/* Cartes de box : verre dépoli, dégradé doux */
+.boxes{gap:26px}
+.box{border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.66));min-height:340px}
+.box:hover{transform:translateY(-10px) rotate(-.6deg)}
+.box.dark{background:radial-gradient(120% 100% at 0% 0%,#7d0a2b,var(--bordeaux) 60%)}
+
+/* Promesses */
+.promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:34px}
+.promise{background:linear-gradient(160deg,#fff,rgba(255,255,255,.7));border-radius:26px;padding:32px 28px;box-shadow:0 2px 0 rgba(95,2,31,.05);transition:transform .45s var(--ease),box-shadow .45s}
+.promise:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.promise-ico{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--rose),#fff);font-size:1.9rem;margin-bottom:18px}
+.promise h3{font-size:1.45rem;color:var(--bordeaux);text-transform:uppercase;margin-bottom:10px}
+.promise p{color:var(--mute);margin:0}
+
+/* Teaser carte */
+.teaser{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:linear-gradient(120deg,var(--rose),#fff 70%);border-radius:36px;padding:clamp(28px,5vw,64px);overflow:hidden;box-shadow:var(--shadow)}
+@media(max-width:800px){.teaser{grid-template-columns:1fr}}
+.teaser-photos{position:relative;height:280px}
+.tp{position:absolute;width:44%;filter:drop-shadow(0 24px 30px rgba(95,2,31,.3));animation:bob 7s ease-in-out infinite}
+.tp0{left:0;top:10%}
+.tp1{right:6%;top:0;animation-delay:-2s}
+.tp2{left:30%;bottom:-4%;animation-delay:-4s}
+
+/* ---------- Apparition au défilement ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Pied de page ---------- */
+footer{border-radius:40px 40px 0 0;margin-top:80px;padding:72px 0 40px}
+
+/* ---------- Mouvement réduit : effets décoratifs coupés ---------- */
+@media(prefers-reduced-motion:reduce){
+  .marquee-track,.float,.tp,.hero2::before,.hero2::after,.kinetic span{animation:none!important}
+  .flower-spin{animation:none!important}
+  .reveal{transition:none}
+}
