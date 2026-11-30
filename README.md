@@ -6,42 +6,27 @@ Site de commande de sushis faits maison, livrés autour d'Amiens.
 
 ```
 floralsushi/
-├── index.html                  Page unique (coquille HTML)
-├── css/
-│   ├── base.css                Variables, en-tête, boutons, bandeau
-│   ├── home.css                Page d'accueil
-│   └── components.css          Cartes, panier, modale, formulaires
+├── index.html            Page principale
+├── admin.html            Page d'administration (accès réservé)
+├── css/                  Mise en forme
+├── img/                  Photos (produits, éditions)
 ├── js/
-│   ├── main.js                 Point d'entrée : branche les événements
-│   ├── config.js               Réglages de la boutique
-│   ├── data/                   Données : carte, box, extras
-│   │   ├── menu.js               Carte, grades, allergènes, types de sushi
-│   │   ├── boxes.js              Box, compositions préfaites, offres
-│   │   └── extras.js             Extras (karaage, tempura, mochis, sauces…)
-│   ├── domain/                 Règles métier (calculs, sans affichage)
-│   │   ├── cart.js               Totaux, quotas, validité du panier
-│   │   ├── extras.js             Prix et libellés des extras
-│   │   └── offers.js             Baguettes et sauces offertes
-│   ├── state/                  État de l'application
-│   │   ├── storage.js            Lecture et écriture du navigateur
-│   │   └── state.js              Panier, session et profil en cours
-│   ├── services/               Échanges avec l'extérieur
-│   │   ├── orders.js             Résumé et envoi des commandes
-│   │   └── auth.js               Empreinte des mots de passe
-│   ├── controllers/            Actions déclenchées par l'utilisateur
-│   │   ├── router.js             Navigation entre les pages
-│   │   ├── cart.js               Ajout, retrait, pourboire
-│   │   ├── order.js              Validation de la commande
-│   │   └── account.js            Compte client et profil
-│   ├── views/                  Rendu HTML (aucune logique métier)
-│   │   ├── pages/                Une page = un fichier
-│   │   └── components/           Cartes, modale, toast, lignes du panier
-│   └── utils/                  Outils : formatage, animations
-├── apps-script/
-│   └── Code.gs                 Réception des commandes (Google Apps Script)
-├── tests/
-│   └── smoke.test.mjs          Tests des calculs et des pages
-└── package.json
+│   ├── main.js           Démarrage du site
+│   ├── admin.js          Démarrage de la page admin
+│   ├── vue/              Ce qu'on voit : pages et composants
+│   │   ├── pages/        Une page = un fichier
+│   │   └── components/   Cartes, modale, panier, filtres…
+│   ├── controleur/       Ce qui réagit aux clics (panier, commande, compte)
+│   ├── modele/           Données et logique
+│   │   ├── donnees/      Carte, box, extras, photos
+│   │   ├── calculs/      Totaux, quotas, fidélité
+│   │   ├── services/     Commandes, comptes, base Supabase
+│   │   ├── etat/         Panier et session en cours
+│   │   └── config.js     Réglages de la boutique
+│   └── outils/           Outils : prix, animations
+├── apps-script/Code.gs   Réception des commandes (Google Apps Script)
+├── supabase-admins.sql   Droits des administrateurs (à exécuter dans Supabase)
+└── tests/                Tests automatiques
 ```
 
 ## Lancer le site en local

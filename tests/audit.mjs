@@ -7,16 +7,16 @@ globalThis.document = { getElementById: el, querySelectorAll: ()=>[], querySelec
 globalThis.window = globalThis; globalThis.location = { hash: "" };
 const J = new URL("../js/", import.meta.url).href;
 const pages = {
-  accueil: (await import(J+"views/pages/home.js")).pageAccueil,
-  boxes: (await import(J+"views/pages/boxes.js")).pageBoxes,
-  composer: (await import(J+"views/pages/composer.js")).pageComposer,
-  carte: (await import(J+"views/pages/carte.js")).pageCarte,
-  extras: (await import(J+"views/pages/extras.js")).pageExtras,
-  panier: (await import(J+"views/pages/panier.js")).pagePanier,
-  profil: (await import(J+"views/pages/profil.js")).pageProfil,
-  poke: (await import(J+"views/pages/poke.js")).pagePoke,
-  bienvenue: (await import(J+"views/pages/bienvenue.js")).pageBienvenue,
-  faq: (await import(J+"views/pages/info.js")).pageInfos,
+  accueil: (await import(J+"vue/pages/home.js")).pageAccueil,
+  boxes: (await import(J+"vue/pages/boxes.js")).pageBoxes,
+  composer: (await import(J+"vue/pages/composer.js")).pageComposer,
+  carte: (await import(J+"vue/pages/carte.js")).pageCarte,
+  extras: (await import(J+"vue/pages/extras.js")).pageExtras,
+  panier: (await import(J+"vue/pages/panier.js")).pagePanier,
+  profil: (await import(J+"vue/pages/profil.js")).pageProfil,
+  poke: (await import(J+"vue/pages/poke.js")).pagePoke,
+  bienvenue: (await import(J+"vue/pages/bienvenue.js")).pageBienvenue,
+  faq: (await import(J+"vue/pages/info.js")).pageInfos,
 };
 const problemes = [];
 const root = new URL("../", import.meta.url).pathname;
@@ -41,8 +41,8 @@ console.log(problemes.length ? problemes.join("\n") : "Aucun problème détecté
 console.log(`pages contrôlées : ${Object.keys(pages).length}`);
 
 // États réels : box en cours, panier rempli, poké ajouté, client connecté
-const { state } = await import(J+"state/state.js");
-const { BOXES } = await import(J+"data/boxes.js");
+const { state } = await import(J+"modele/etat/state.js");
+const { BOXES } = await import(J+"modele/donnees/boxes.js");
 state.cart = {box:"uno", mode:"custom", picks:{"California Saumon Fromage":2,"Maki Saumon":1}, extras:{karaage:{"4":1}}, tip:{on:true,amount:2}, pokes:[{id:1,size:"moyen",sizeLabel:"Moyen",price:15,selection:{protein:["Saumon"],toppings:[],graines:[],sauce:["Soja salé"]}}]};
 const etats = {
   composer_en_cours: () => pages.composer(),

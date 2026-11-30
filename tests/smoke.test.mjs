@@ -7,18 +7,18 @@ globalThis.document = { getElementById: el, querySelectorAll: ()=>[], querySelec
 globalThis.window = globalThis; globalThis.location = { hash: "" };
 
 const J = new URL("../js/", import.meta.url).href;
-const cart = await import(J+"domain/cart.js");
-const { state } = await import(J+"state/state.js");
-const boxes = await import(J+"data/boxes.js");
-const orders = await import(J+"services/orders.js");
-const { pageAccueil } = await import(J+"views/pages/home.js");
-const { pageBoxes } = await import(J+"views/pages/boxes.js");
-const { pageComposer } = await import(J+"views/pages/composer.js");
-const { pageExtras } = await import(J+"views/pages/extras.js");
-const { pagePanier } = await import(J+"views/pages/panier.js");
-const { pageProfil } = await import(J+"views/pages/profil.js");
-const { pageInfos } = await import(J+"views/pages/info.js");
-const { pageCarte } = await import(J+"views/pages/carte.js");
+const cart = await import(J+"modele/calculs/cart.js");
+const { state } = await import(J+"modele/etat/state.js");
+const boxes = await import(J+"modele/donnees/boxes.js");
+const orders = await import(J+"modele/services/orders.js");
+const { pageAccueil } = await import(J+"vue/pages/home.js");
+const { pageBoxes } = await import(J+"vue/pages/boxes.js");
+const { pageComposer } = await import(J+"vue/pages/composer.js");
+const { pageExtras } = await import(J+"vue/pages/extras.js");
+const { pagePanier } = await import(J+"vue/pages/panier.js");
+const { pageProfil } = await import(J+"vue/pages/profil.js");
+const { pageInfos } = await import(J+"vue/pages/info.js");
+const { pageCarte } = await import(J+"vue/pages/carte.js");
 
 let fails = 0;
 const check = (label, cond) => { console.log((cond ? "OK   " : "FAIL ") + label); if (!cond) fails++; };
@@ -63,8 +63,8 @@ check("profil sans compte : création de compte", profil.includes("Nouveau compt
 check("FAQ : règle des baguettes", faq.includes("baguettes"));
 
 // 6. Makis et filtre par protéine : les rubriques restent visibles
-const { MENU } = await import(J+"data/menu.js");
-const { setProtein } = await import(J+"controllers/filters.js");
+const { MENU } = await import(J+"modele/donnees/menu.js");
+const { setProtein } = await import(J+"controleur/filters.js");
 const makis = MENU.Classique.map(([n]) => n).filter(n => n.startsWith("Maki"));
 check("4 makis distincts (saumon, avocat, fromage, poivron chèvre)", makis.length === 4);
 const carteTous = pageCarte("tous");
@@ -81,26 +81,41 @@ check("filtre poulet : saumon masqué", !cartePoulet.includes("California Saumon
 state.protein = "tous";
 
 // 7. Chaque box préfaite contient exactement le nombre de pièces annoncé
-const { PRESETS, BOXES } = await import(J+"data/boxes.js");
+const { PRESETS, BOXES } = await import(J+"modele/donnees/boxes.js");
 for (const id of Object.keys(PRESETS)) {
   const total = Object.values(PRESETS[id]).reduce((a,b) => a+b, 0);
   check(`préfaite ${id} : ${BOXES[id].pieces} pièces`, total === BOXES[id].pieces);
 }
 
 // 8. Poké bowl : prix de base, ingrédients en plus, validation
-const { pokePrice, pokeIsValid } = await import(J+"domain/poke.js");
+const { pokePrice, pokeIsValid } = await import(J+"modele/calculs/poke.js");
 check("poké moyen sans extra = 15 €", pokePrice("moyen", {protein:["Saumon"], toppings:[], graines:[], sauce:["Soja salé"]}) === 15);
 check("poké moyen avec 2 protéines = 15 + 2,50 = 17,50 €", pokePrice("moyen", {protein:["Saumon","Crevette"], toppings:[], graines:[], sauce:["Soja salé"]}) === 17.5);
 check("poké : 5 toppings = 1 € en plus", pokePrice("petit", {protein:["Saumon"], toppings:["a","b","c","d","e"], graines:[], sauce:["s"]}) === 13);
 check("poké invalide sans sauce", pokeIsValid({protein:["Saumon"], toppings:[], graines:[], sauce:[]}) === false);
 
 // 9. Fidélité : 2,50 points par euro, lots débloqués et utilisables une seule fois
-const { pointsOf, rewardsOf } = await import(J+"domain/loyalty.js");
+const { pointsOf, rewardsOf } = await import(J+"modele/calculs/loyalty.js");
 const commandes = [{total:100, reward:null}];          // 250 points
 check("100 € = 250 points", pointsOf(commandes) === 250);
 check("250 points : petit, moyen et grand disponibles", rewardsOf(commandes).length === 3);
 const utilisee = [{total:100, reward:"0-petit"}];
 check("lot utilisé ne réapparaît pas", rewardsOf(utilisee).every(r => r.key !== "0-petit"));
+
+// 10. Statistiques : jour, semaine, mois, produit le plus vendu
+const { chiffres, topProduits, dansPeriode } = await import(J+"modele/calculs/stats.js");
+const ref = new Date(2026, 10, 25, 12, 0, 0);          // mercredi 25 novembre 2026
+const cmds = [
+  {created_at: "2026-11-25T10:00:00", total: 40, status: "Livrée", items: {picks: {"Maki Saumon": 2}, extras: [{k: "karaage", qty: 1}]}},
+  {created_at: "2026-11-23T19:00:00", total: 60, status: "Nouvelle", items: {picks: {"Maki Saumon": 1}}},
+  {created_at: "2026-11-03T19:00:00", total: 30, status: "Annulée", items: {picks: {"Maki Thon": 9}}},
+];
+check("jour : 1 commande, 40 €", chiffres(cmds, "jour", ref).ca === 40 && chiffres(cmds, "jour", ref).nb === 1);
+check("semaine : lundi 23 au dimanche 29 novembre, 100 €", chiffres(cmds, "semaine", ref).ca === 100);
+check("mois : annulée exclue, 100 €", chiffres(cmds, "mois", ref).ca === 100);
+check("bénéfice = CA x 65 % (matières à 35 %)", Math.abs(chiffres(cmds, "mois", ref).benefice - 65) < 1e-9);
+check("produit le plus vendu : Maki Saumon en premier", topProduits(cmds)[0].nom === "Maki Saumon" && topProduits(cmds)[0].quantite === 3);
+check("annulées absentes des produits", !topProduits(cmds).some(p => p.nom === "Maki Thon"));
 
 console.log(fails ? `\n${fails} échec(s)` : "\nTous les tests passent.");
 process.exitCode = fails ? 1 : 0;
